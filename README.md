@@ -44,16 +44,12 @@ CREATE TABLE countries (
 ```sql
 CREATE TABLE regions (
     id SERIAL PRIMARY KEY,
-
     country_id INT NOT NULL REFERENCES countries(id) ON DELETE CASCADE,
-
     code TEXT NOT NULL,
     name TEXT NOT NULL,
     name_tr TEXT,
     name_de TEXT,
-
     timezone TEXT NOT NULL,
-
     UNIQUE (country_id, code)
 );
 ```
